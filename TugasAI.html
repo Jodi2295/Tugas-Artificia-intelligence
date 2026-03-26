@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebJypSistemPakar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:1200px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:32px;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#64748b;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:600;
+    margin:20px 0 15px 0;
+    color:#1e293b;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:12px;
+}
+
+.card-checkbox{
+    background:linear-gradient(135deg,#e0f2fe,#f1f5f9);
+    border-radius:12px;
+    padding:12px;
+    transition:0.25s;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.card-checkbox:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 18px rgba(0,0,0,0.15);
+}
+
+.card-checkbox input{
+    transform:scale(1.2);
+    cursor:pointer;
+}
+
+.button-detect{
+    margin-top:25px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.button-detect:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+.result-box{
+    margin-top:25px;
+    background:linear-gradient(135deg,#5ad485);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:600;
+    color:#ffffff;
+}
+
+.table-box{
+    margin-top:35px;
+    overflow:auto;
+    border:1px solid #000;
+}
+
+.table-rules{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+.table-rules th,
+.table-rules td{
+    border:1px solid #000;
+    padding:10px;
+    text-align:center;
+}
+
+.table-rules th{
+    background:#b9bcbb;
+    color:#000;
+    font-weight:600;
+}
+
+.table-rules tr:nth-child(even){
+    background:#e8f8f5;
+}
+
+.table-rules tr:hover{
+    background:#5bbebc;
+}
+
+.footer{
+    margin-top:25px;
+    text-align:center;
+    color:#64748b;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>Tugas Artificial intelligence</h1>
+    <p>Sistem Pakar Deteksi Kerusakan Komputer</p>
+</div>
+
+<div class="section-title">Pilih Gejala (B1 - B25)</div>
+
+<div class="grid" id="checkboxContainer"></div>
+
+<button class="button-detect" onclick="deteksi()">DETEKSI SEKARANG</button>
+
+<div class="result-box" id="hasil">Belum ada hasil deteksi</div>
+
+<div class="table-box">
+<table class="table-rules">
+    <tr>
+        <th>RULE</th>
+        <th>IF</th>
+        <th>THEN</th>
+    </tr>
+    <tr><td>1</td><td>B1, B2</td><td>A1</td></tr>
+    <tr><td>2</td><td>B3, B4, B5, B11, B12</td><td>A2</td></tr>
+    <tr><td>3</td><td>B6, B7, B8, B10, B21, B22</td><td>A3</td></tr>
+    <tr><td>4</td><td>B1, B3, B5, B9, B10, B12, B13</td><td>A4</td></tr>
+    <tr><td>5</td><td>B10, B13, B14</td><td>A5</td></tr>
+    <tr><td>6</td><td>B11, B1, B15</td><td>A6</td></tr>
+    <tr><td>7</td><td>B7, B12</td><td>A7</td></tr>
+    <tr><td>8</td><td>B16, B17</td><td>A8</td></tr>
+    <tr><td>9</td><td>B1, B3, B4, B5</td><td>A9</td></tr>
+    <tr><td>10</td><td>B18, B19</td><td>A10</td></tr>
+    <tr><td>11</td><td>B9, B20</td><td>A11</td></tr>
+    <tr><td>12</td><td>B19</td><td>A12</td></tr>
+    <tr><td>13</td><td>B21</td><td>A13</td></tr>
+    <tr><td>14</td><td>B5, B23</td><td>A14</td></tr>
+    <tr><td>15</td><td>B10</td><td>A15</td></tr>
+    <tr><td>16</td><td>B10, B24</td><td>A16</td></tr>
+    <tr><td>17</td><td>B10, B25</td><td>A17</td></tr>
+</table>
+</div>
+
+<div class="footer">
+Sistem Pakar JYP
+</div>
+
+</div>
+
+<script>
+const container = document.getElementById("checkboxContainer");
+
+for(let i=1;i<=25;i++){
+    container.innerHTML += `
+    <label class="card-checkbox">
+        <input type="checkbox" value="B${i}">
+        Gejala B${i}
+    </label>`;
+}
+
+function ambilInput(){
+    let checked = [];
+    document.querySelectorAll("input[type=checkbox]:checked").forEach(cb=>{
+        checked.push(cb.value);
+    });
+    return checked;
+}
+
+function cocok(rule, input){
+    return rule.every(r => input.includes(r));
+}
+
+function deteksi(){
+    const input = ambilInput();
+    let hasil = "Tidak ada kerusakan terdeteksi";
+
+    if(cocok(["B1","B2"],input)) hasil = "A1";
+    else if(cocok(["B3","B4","B5","B11","B12"],input)) hasil = "A2";
+    else if(cocok(["B6","B7","B8","B10","B21","B22"],input)) hasil = "A3";
+    else if(cocok(["B1","B3","B5","B9","B10","B12","B13"],input)) hasil = "A4";
+    else if(cocok(["B10","B13","B14"],input)) hasil = "A5";
+    else if(cocok(["B11","B1","B15"],input)) hasil = "A6";
+    else if(cocok(["B7","B12"],input)) hasil = "A7";
+    else if(cocok(["B16","B17"],input)) hasil = "A8";
+    else if(cocok(["B1","B3","B4","B5"],input)) hasil = "A9";
+    else if(cocok(["B18","B19"],input)) hasil = "A10";
+    else if(cocok(["B9","B20"],input)) hasil = "A11";
+    else if(cocok(["B19"],input)) hasil = "A12";
+    else if(cocok(["B21"],input)) hasil = "A13";
+    else if(cocok(["B5","B23"],input)) hasil = "A14";
+    else if(cocok(["B10"],input)) hasil = "A15";
+    else if(cocok(["B10","B24"],input)) hasil = "A16";
+    else if(cocok(["B10","B25"],input)) hasil = "A17";
+
+    document.getElementById("hasil").innerText = "Hasil Deteksi: " + hasil;
+}
+</script>
+
+</body>
+</html>
